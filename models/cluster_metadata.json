@@ -1,0 +1,115 @@
+{
+  "n_clusters": 4,
+  "random_state": 42,
+  "inertia": 3939.0494,
+  "silhouette_score": 0.3375,
+  "skewness": {
+    "before_log1p": {
+      "Recency": 1.246,
+      "Frequency": 12.067,
+      "Monetary": 19.3394
+    },
+    "after_log1p": {
+      "Recency": -0.3792,
+      "Frequency": 1.2087,
+      "Monetary": 0.3966
+    }
+  },
+  "cluster_to_segment": {
+    "0": "High-Value",
+    "3": "Regular",
+    "2": "Occasional",
+    "1": "At-Risk"
+  },
+  "evaluation_table": [
+    {
+      "k": 2,
+      "inertia": 6483.5894,
+      "silhouette_score": 0.4328
+    },
+    {
+      "k": 3,
+      "inertia": 4869.4886,
+      "silhouette_score": 0.3365
+    },
+    {
+      "k": 4,
+      "inertia": 3939.0494,
+      "silhouette_score": 0.3375
+    },
+    {
+      "k": 5,
+      "inertia": 3296.7087,
+      "silhouette_score": 0.3162
+    },
+    {
+      "k": 6,
+      "inertia": 2855.7641,
+      "silhouette_score": 0.3124
+    },
+    {
+      "k": 7,
+      "inertia": 2548.8202,
+      "silhouette_score": 0.3092
+    },
+    {
+      "k": 8,
+      "inertia": 2336.3411,
+      "silhouette_score": 0.3033
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "Cluster": 0,
+      "CustomerCount": 713,
+      "RecencyMean": 12.17,
+      "RecencyMedian": 8.0,
+      "FrequencyMean": 13.75,
+      "FrequencyMedian": 10.0,
+      "MonetaryMean": 8088.02,
+      "MonetaryMedian": 3722.82,
+      "CustomerSharePct": 16.44,
+      "ValueScore": 12.0,
+      "Segment": "High-Value"
+    },
+    {
+      "Cluster": 3,
+      "CustomerCount": 1166,
+      "RecencyMean": 71.64,
+      "RecencyMedian": 57.0,
+      "FrequencyMean": 4.08,
+      "FrequencyMedian": 4.0,
+      "MonetaryMean": 1801.78,
+      "MonetaryMedian": 1345.2,
+      "CustomerSharePct": 26.88,
+      "ValueScore": 8.0,
+      "Segment": "Regular"
+    },
+    {
+      "Cluster": 2,
+      "CustomerCount": 837,
+      "RecencyMean": 17.7,
+      "RecencyMedian": 17.0,
+      "FrequencyMean": 2.19,
+      "FrequencyMedian": 2.0,
+      "MonetaryMean": 557.32,
+      "MonetaryMedian": 480.31,
+      "CustomerSharePct": 19.29,
+      "ValueScore": 7.0,
+      "Segment": "Occasional"
+    },
+    {
+      "Cluster": 1,
+      "CustomerCount": 1622,
+      "RecencyMean": 181.51,
+      "RecencyMedian": 174.5,
+      "FrequencyMean": 1.32,
+      "FrequencyMedian": 1.0,
+      "MonetaryMean": 341.0,
+      "MonetaryMedian": 296.09,
+      "CustomerSharePct": 37.39,
+      "ValueScore": 3.0,
+      "Segment": "At-Risk"
+    }
+  ]
+}
