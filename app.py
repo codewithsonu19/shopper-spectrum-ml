@@ -163,6 +163,34 @@ section[data-testid="stSidebar"] {
     font-size: 1.05rem;
     letter-spacing: 0.01em;
 }
+
+.sim-bar-bg {
+    width: 100%;
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    margin-top: 0.55rem;
+    overflow: hidden;
+}
+
+.sim-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563EB 0%, #06B6D4 100%);
+    border-radius: 999px;
+}
+
+div[data-baseweb="tab-list"] {
+    gap: 0.5rem;
+}
+
+button[data-baseweb="tab"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px 10px 0 0;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    color: #1E3A8A;
+}
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -539,6 +567,39 @@ elif page == "Customer Segmentation":
             fig_gauge.update_layout(height=280, margin=dict(l=20, r=20, t=50, b=10))
             st.plotly_chart(fig_gauge, width="stretch")
 
+            # Cluster position scatter showing where the predicted customer falls
+            color_map = {k: v["color"] for k, v in SEGMENT_INFO.items()}
+            pos_df = rfm_clustered.copy()
+            pos_df["LogMonetary"] = np.log1p(pos_df["Monetary"])
+            fig_pos = px.scatter(
+                pos_df,
+                x="Recency",
+                y="LogMonetary",
+                color="Segment",
+                color_discrete_map=color_map,
+                opacity=0.45,
+                labels={"Recency": "Recency (days)", "LogMonetary": "log1p(Monetary £)"},
+                title="Customer Position in RFM Cluster Space",
+            )
+            fig_pos.add_trace(
+                go.Scatter(
+                    x=[float(recency)],
+                    y=[float(np.log1p(monetary))],
+                    mode="markers+text",
+                    marker=dict(size=16, color="#DC2626", symbol="star", line=dict(width=1.5, color="#FFFFFF")),
+                    text=["Your Input"],
+                    textposition="top center",
+                    name="Your Input",
+                )
+            )
+            fig_pos.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                height=380,
+                margin=dict(l=10, r=10, t=40, b=10),
+            )
+            st.plotly_chart(fig_pos, width="stretch")
+
     with st.expander("View All Customer Segment Profiles"):
         profiles = pd.DataFrame(metadata.get("cluster_profiles", []))
         if not profiles.empty:
@@ -562,11 +623,6 @@ elif page == "Product Recommendation":
         st.stop()
 
     all_products = sorted(list(similarity_df.columns))
-    default_idx = (
-        all_products.index("GREEN VINTAGE SPOT BEAKER")
-        if "GREEN VINTAGE SPOT BEAKER" in all_products
-        else 0
-    )
 
     mode = st.radio(
         "Input Mode",
@@ -624,6 +680,16 @@ elif page == "Product Recommendation":
                 st.markdown("**Did you mean one of these products?**")
                 for s in res["suggestions"]:
                     st.markdown(f"- `{s}`")
+            else:
+                popular_examples = sorted(
+                    catalog.keys(),
+                    key=lambda p: catalog[p].get("unique_customers", 0),
+                    reverse=True,
+                )[:5]
+                if popular_examples:
+                    st.markdown("**Try one of these popular catalog products:**")
+                    for ex in popular_examples:
+                        st.markdown(f"- `{ex}`")
         elif not res["recommendations"]:
             st.info(res["message"])
         else:
@@ -645,6 +711,9 @@ elif page == "Product Recommendation":
                             <span class="rec-title">{html.escape(item['product'])}</span>
                         </div>
                         <div class="rec-meta">{' &nbsp;|&nbsp; '.join(meta_parts)}</div>
+                        <div class="sim-bar-bg">
+                            <div class="sim-bar-fill" style="width: {sim_pct:.1f}%;"></div>
+                        </div>
                     </div>
                     """,
                     unsafe_allow_html=True,
@@ -730,16 +799,34 @@ elif page == "Analytics":
             fig_c.update_layout(plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF")
             st.plotly_chart(fig_c, width="stretch")
 
-        st.markdown("#### Top 10 Products by Units Sold")
-        top_q = eda["top_products_qty"].sort_values("TotalQuantity")
-        fig_q = px.bar(
-            top_q,
-            x="TotalQuantity",
-            y="Description",
-            orientation="h",
-            color_discrete_sequence=["#0EA5E9"],
-            hover_data=["TotalRevenue", "UniqueCustomers"],
+        st.markdown("#### Top 10 Products")
+        rank_by = st.radio(
+            "Rank Top Products By",
+            options=["Units Sold", "Total Revenue (£)"],
+            horizontal=True,
         )
+        if rank_by == "Units Sold":
+            top_q = eda["top_products_qty"].sort_values("TotalQuantity")
+            fig_q = px.bar(
+                top_q,
+                x="TotalQuantity",
+                y="Description",
+                orientation="h",
+                color_discrete_sequence=["#0EA5E9"],
+                hover_data=["TotalRevenue", "UniqueCustomers"],
+                labels={"TotalQuantity": "Units Sold", "Description": "Product"},
+            )
+        else:
+            top_r = eda["top_products_rev"].sort_values("TotalRevenue")
+            fig_q = px.bar(
+                top_r,
+                x="TotalRevenue",
+                y="Description",
+                orientation="h",
+                color_discrete_sequence=["#2563EB"],
+                hover_data=["TotalQuantity", "UniqueCustomers"],
+                labels={"TotalRevenue": "Total Revenue (£)", "Description": "Product"},
+            )
         fig_q.update_layout(plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", height=380)
         st.plotly_chart(fig_q, width="stretch")
 
