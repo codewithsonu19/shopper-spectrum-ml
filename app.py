@@ -323,8 +323,8 @@ if page == "Home Dashboard":
     with k1:
         render_kpi_card(
             "Total Revenue",
-            f"£{eda['total_revenue']:,.0f}",
-            f"Avg Order £{eda['avg_order_value']:,.2f}",
+            f"₹{eda['total_revenue']:,.0f}",
+            f"Avg Order ₹{eda['avg_order_value']:,.2f}",
             accent="#1E3A8A",
         )
     with k2:
@@ -361,7 +361,7 @@ if page == "Home Dashboard":
             y="Revenue",
             markers=True,
             color_discrete_sequence=["#2563EB"],
-            labels={"YearMonth": "Month", "Revenue": "Revenue (£)"},
+            labels={"YearMonth": "Month", "Revenue": "Revenue (₹)"},
         )
         fig_m.update_layout(
             plot_bgcolor="#FFFFFF",
@@ -407,7 +407,7 @@ if page == "Home Dashboard":
         color="TotalQuantity",
         color_continuous_scale="Blues",
         labels={
-            "TotalRevenue": "Total Revenue (£)",
+            "TotalRevenue": "Total Revenue (₹)",
             "Description": "Product",
             "TotalQuantity": "Units Sold",
         },
@@ -458,7 +458,7 @@ elif page == "Customer Segmentation":
             )
         with col3:
             monetary = st.number_input(
-                "Monetary (total spending in £)",
+                "Monetary (total spending in ₹)",
                 min_value=0.0,
                 max_value=10000000.0,
                 value=1500.0,
@@ -521,7 +521,7 @@ elif page == "Customer Segmentation":
         with s2:
             render_kpi_card("Input Frequency", f"{int(frequency)} orders", "Unique invoices", "#2563EB")
         with s3:
-            render_kpi_card("Input Monetary", f"£{monetary:,.2f}", "Total historical spend", "#0EA5E9")
+            render_kpi_card("Input Monetary", f"₹{monetary:,.2f}", "Total historical spend", "#0EA5E9")
 
         # Visual indicator comparing customer RFM against segment centroid averages
         seg_avg = (
@@ -533,7 +533,7 @@ elif page == "Customer Segmentation":
             st.markdown("#### Customer vs. Segment Average Benchmark")
             comp_df = pd.DataFrame(
                 {
-                    "Metric": ["Recency (days)", "Frequency (orders)", "Monetary (£)"],
+                    "Metric": ["Recency (days)", "Frequency (orders)", "Monetary (₹)"],
                     "Your Input": [float(recency), float(frequency), float(monetary)],
                     f"{seg} Average": [
                         round(float(seg_avg["Recency"]), 2),
@@ -578,7 +578,7 @@ elif page == "Customer Segmentation":
                 color="Segment",
                 color_discrete_map=color_map,
                 opacity=0.45,
-                labels={"Recency": "Recency (days)", "LogMonetary": "log1p(Monetary £)"},
+                labels={"Recency": "Recency (days)", "LogMonetary": "log1p(Monetary ₹)"},
                 title="Customer Position in RFM Cluster Space",
             )
             fig_pos.add_trace(
@@ -702,7 +702,7 @@ elif page == "Product Recommendation":
                 if buyers is not None:
                     meta_parts.append(f"Unique Buyers: <strong>{buyers:,}</strong>")
                 if price is not None:
-                    meta_parts.append(f"Avg Unit Price: <strong>£{price:.2f}</strong>")
+                    meta_parts.append(f"Avg Unit Price: <strong>₹{price:.2f}</strong>")
                 st.markdown(
                     f"""
                     <div class="rec-card">
@@ -802,7 +802,7 @@ elif page == "Analytics":
         st.markdown("#### Top 10 Products")
         rank_by = st.radio(
             "Rank Top Products By",
-            options=["Units Sold", "Total Revenue (£)"],
+            options=["Units Sold", "Total Revenue (₹)"],
             horizontal=True,
         )
         if rank_by == "Units Sold":
@@ -825,7 +825,7 @@ elif page == "Analytics":
                 orientation="h",
                 color_discrete_sequence=["#2563EB"],
                 hover_data=["TotalQuantity", "UniqueCustomers"],
-                labels={"TotalRevenue": "Total Revenue (£)", "Description": "Product"},
+                labels={"TotalRevenue": "Total Revenue (₹)", "Description": "Product"},
             )
         fig_q.update_layout(plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", height=380)
         st.plotly_chart(fig_q, width="stretch")
@@ -840,7 +840,7 @@ elif page == "Analytics":
             y="Monetary",
             color="Segment",
             color_discrete_map=color_map,
-            labels={"Monetary": "Total Customer Spend (£, up to 95th pct)"},
+            labels={"Monetary": "Total Customer Spend (₹, up to 95th pct)"},
             title="Customer Spending Distribution Across Segments",
         )
         fig_spend_box.update_layout(

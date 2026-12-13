@@ -45,7 +45,7 @@ E-commerce businesses generate thousands of daily transactions, yet raw invoice 
 - **Author:** Daqing Chen, School of Engineering, London South Bank University
 - **License:** Creative Commons Attribution 4.0 International (**CC BY 4.0**)
 - **Raw Volume:** `541,909` rows × `8` columns (`InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`) spanning `2010-12-01` to `2011-12-09`.
-- **Cleaned Volume:** `392,692` verified line items across `18,532` invoices, `4,338` unique customers, `3,858` unique product descriptions, `37` countries, and `£8,887,208.89` total revenue.
+- **Cleaned Volume:** `392,692` verified line items across `18,532` invoices, `4,338` unique customers, `3,858` unique product descriptions, `37` countries, and `₹8,887,208.89` total revenue.
 
 > **Note for GitHub Clones:** Large raw/cleaned data files (`data/*.csv`, `data/*.xlsx`) are excluded via `.gitignore` to keep the repository lightweight. Download `Online Retail.xlsx` from [UCI ML Repository (ID 352)](https://archive.ics.uci.edu/static/public/352/online+retail.zip) into `data/`, then run `python -m src.preprocessing` to regenerate `data/cleaned_retail.csv`.
 
@@ -155,10 +155,10 @@ pytest -v
   - **Agglomerative Clustering (`k=4`):** Silhouette = `0.2800` (no native out-of-sample `predict()`).
   - **DBSCAN (`eps=0.5, min_samples=10`):** Found `2` clusters with `1.82%` noise points (Silhouette = `0.2939` on non-noise).
 - **Dynamic Cluster Interpretation:** Segments are mapped dynamically from actual centroid RFM averages (never hardcoded cluster IDs):
-  - **High-Value** (16.44% | 713 customers): Mean Recency `12.17` days, Mean Frequency `13.75`, Mean Monetary `£8,088.02`
-  - **Regular** (26.88% | 1,166 customers): Mean Recency `71.64` days, Mean Frequency `4.08`, Mean Monetary `£1,801.78`
-  - **Occasional** (19.29% | 837 customers): Mean Recency `17.70` days, Mean Frequency `2.19`, Mean Monetary `£557.32`
-  - **At-Risk** (37.39% | 1,622 customers): Mean Recency `181.51` days, Mean Frequency `1.32`, Mean Monetary `£341.00`
+  - **High-Value** (16.44% | 713 customers): Mean Recency `12.17` days, Mean Frequency `13.75`, Mean Monetary `₹8,088.02`
+  - **Regular** (26.88% | 1,166 customers): Mean Recency `71.64` days, Mean Frequency `4.08`, Mean Monetary `₹1,801.78`
+  - **Occasional** (19.29% | 837 customers): Mean Recency `17.70` days, Mean Frequency `2.19`, Mean Monetary `₹557.32`
+  - **At-Risk** (37.39% | 1,622 customers): Mean Recency `181.51` days, Mean Frequency `1.32`, Mean Monetary `₹341.00`
 
 ### 2. Product Recommendation (Item-Based Collaborative Filtering)
 - Built a `4,334 × 3,632` `CustomerID × Description` quantity matrix (excluding non-product fee codes like `POSTAGE`/`Manual` and items purchased by fewer than 2 unique customers).

@@ -128,9 +128,9 @@ def generate_eda_visualizations(
     ax.fill_between(range(len(monthly)), monthly["Revenue"], color="#0EA5E9", alpha=0.14)
     ax.set_title("Monthly Revenue Trend (Dec 2010 – Dec 2011)", fontsize=14, pad=12)
     ax.set_xlabel("Month")
-    ax.set_ylabel("Revenue (£)")
+    ax.set_ylabel("Revenue (₹)")
     plt.xticks(rotation=45, ha="right")
-    ax.yaxis.set_major_formatter(lambda x, _: f"£{x/1000:,.0f}k")
+    ax.yaxis.set_major_formatter(lambda x, _: f"₹{x/1000:,.0f}k")
     plt.tight_layout()
     p1 = out_dir / "monthly_revenue_trend.png"
     fig.savefig(p1, dpi=180)
@@ -142,14 +142,14 @@ def generate_eda_visualizations(
     top_countries = summary["country_sales"].head(10).sort_values("Revenue")
     axes[0].barh(top_countries["Country"], top_countries["Revenue"], color="#1E3A8A")
     axes[0].set_title("Top 10 Countries by Revenue (Overall)", fontsize=12)
-    axes[0].set_xlabel("Revenue (£)")
-    axes[0].xaxis.set_major_formatter(lambda x, _: f"£{x/1e6:.1f}M" if x >= 1e6 else f"£{x/1e3:.0f}k")
+    axes[0].set_xlabel("Revenue (₹)")
+    axes[0].xaxis.set_major_formatter(lambda x, _: f"₹{x/1e6:.1f}M" if x >= 1e6 else f"₹{x/1e3:.0f}k")
 
     non_uk = summary["country_sales"][summary["country_sales"]["Country"] != "United Kingdom"].head(10).sort_values("Revenue")
     axes[1].barh(non_uk["Country"], non_uk["Revenue"], color="#0EA5E9")
     axes[1].set_title("Top 10 International Markets (Excl. UK)", fontsize=12)
-    axes[1].set_xlabel("Revenue (£)")
-    axes[1].xaxis.set_major_formatter(lambda x, _: f"£{x/1000:.0f}k")
+    axes[1].set_xlabel("Revenue (₹)")
+    axes[1].xaxis.set_major_formatter(lambda x, _: f"₹{x/1000:.0f}k")
     plt.tight_layout()
     p2 = out_dir / "top_countries_sales.png"
     fig.savefig(p2, dpi=180)
@@ -166,8 +166,8 @@ def generate_eda_visualizations(
     top_rev = summary["top_products_rev"].sort_values("TotalRevenue")
     axes[1].barh(top_rev["Description"].str.slice(0, 35), top_rev["TotalRevenue"], color="#06B6D4")
     axes[1].set_title("Top 10 Products by Revenue", fontsize=12)
-    axes[1].set_xlabel("Revenue (£)")
-    axes[1].xaxis.set_major_formatter(lambda x, _: f"£{x/1000:.0f}k")
+    axes[1].set_xlabel("Revenue (₹)")
+    axes[1].xaxis.set_major_formatter(lambda x, _: f"₹{x/1000:.0f}k")
     plt.tight_layout()
     p3 = out_dir / "top_10_products.png"
     fig.savefig(p3, dpi=180)
@@ -186,7 +186,7 @@ def generate_eda_visualizations(
         ax=axes[0],
     )
     axes[0].set_title("Per-Transaction (Invoice) Value (<=95th Pct)", fontsize=11)
-    axes[0].set_xlabel("Invoice Total (£)")
+    axes[0].set_xlabel("Invoice Total (₹)")
 
     sns.histplot(
         customer_spend[customer_spend <= customer_spend.quantile(0.95)],
@@ -196,7 +196,7 @@ def generate_eda_visualizations(
         ax=axes[1],
     )
     axes[1].set_title("Customer Spend Distribution (<=95th Pct)", fontsize=11)
-    axes[1].set_xlabel("Total Customer Spend (£)")
+    axes[1].set_xlabel("Total Customer Spend (₹)")
 
     sns.histplot(np.log1p(customer_spend), bins=40, kde=True, color="#0EA5E9", ax=axes[2])
     axes[2].set_title("Log-Transformed Customer Spend", fontsize=11)

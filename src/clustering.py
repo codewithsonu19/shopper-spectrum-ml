@@ -173,13 +173,13 @@ def _save_clustering_visuals(
 
     axes[0].set_title("Customer Segments: Recency vs. Log Monetary", fontsize=12, fontweight="bold")
     axes[0].set_xlabel("Recency (days)")
-    axes[0].set_ylabel("log1p(Monetary £)")
+    axes[0].set_ylabel("log1p(Monetary ₹)")
     axes[0].legend(title="Segment")
     axes[0].grid(True, alpha=0.25)
 
     axes[1].set_title("Customer Segments: Log Frequency vs. Log Monetary", fontsize=12, fontweight="bold")
     axes[1].set_xlabel("log1p(Frequency)")
-    axes[1].set_ylabel("log1p(Monetary £)")
+    axes[1].set_ylabel("log1p(Monetary ₹)")
     axes[1].legend(title="Segment")
     axes[1].grid(True, alpha=0.25)
 
